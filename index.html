@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kho tài liệu mẫu sự kiện TT ĐMST · VDCD Group</title>
+<meta name="description" content="Sơ đồ tư duy kho tài liệu mẫu tổ chức sự kiện Trung tâm Đổi mới sáng tạo">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --red:#7A1F24; --red2:#A3292F; --ink:#1A1A1A; --gray:#5F6670; --card:#EEF0F2; --line:#C9CED4;
+    --word:#2B579A; --excel:#217346; --pdf:#C62828; --ppt:#C55A11; --folder:#7A1F24;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:Montserrat,system-ui,sans-serif;color:var(--ink);background:#F6F7F8;min-height:100vh;
+    background-image:linear-gradient(120deg,transparent 78%,rgba(122,31,36,.07) 78%,rgba(122,31,36,.07) 80%,transparent 80%,transparent 84%,rgba(122,31,36,.05) 84%,rgba(122,31,36,.05) 85%,transparent 85%);background-attachment:fixed}
+  header{padding:28px 40px 8px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:22px;letter-spacing:.5px}
+  .logo svg{width:38px;height:38px}
+  .tag{color:var(--gray);font-size:17px}
+  .legend{margin-left:auto;display:flex;gap:10px;flex-wrap:wrap;font-size:15px;color:var(--gray)}
+  .legend span{display:flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:5px 12px}
+  .legend i{width:12px;height:12px;border-radius:3px;display:inline-block}
+  .hint{padding:0 40px;color:var(--gray);font-style:italic;font-size:16px}
+
+  .map{padding:30px 40px 60px;overflow-x:auto}
+  .tree{display:flex;align-items:center;min-width:max-content}
+  .root{flex:none;width:330px;background:var(--red);color:#fff;border-radius:22px;padding:26px 26px;box-shadow:0 10px 30px rgba(122,31,36,.25)}
+  .root .kicker{font-size:14px;text-transform:uppercase;letter-spacing:1.5px;opacity:.85}
+  .root h1{font-size:26px;line-height:1.25;margin:10px 0 12px;font-weight:800;text-transform:uppercase}
+  .root p{font-size:16px;line-height:1.5;opacity:.95}
+  .root a{display:inline-block;margin-top:16px;background:#fff;color:var(--red);font-weight:700;font-size:16px;padding:10px 16px;border-radius:12px;text-decoration:none}
+  .root a:hover{background:#F3E4E5}
+
+  .branches{list-style:none;position:relative;padding-left:56px}
+  .branches::before{content:"";position:absolute;left:0;top:50%;width:28px;border-top:3px solid var(--red)}
+  .branch{position:relative;padding:12px 0 12px 28px}
+  .branch::before{content:"";position:absolute;left:0;top:0;bottom:0;border-left:3px solid var(--red)}
+  .branch:first-child::before{top:50%}
+  .branch:last-child::before{bottom:50%}
+  .branch::after{content:"";position:absolute;left:0;top:50%;width:28px;border-top:3px solid var(--red)}
+  .row{display:flex;align-items:center}
+
+  .folder{flex:none;width:340px;background:#fff;border:2px solid var(--red);border-radius:16px;padding:14px 16px;display:flex;align-items:center;gap:12px;cursor:pointer;user-select:none;transition:.15s}
+  .folder:hover{box-shadow:0 6px 18px rgba(0,0,0,.1);transform:translateY(-1px)}
+  .num{flex:none;width:40px;height:40px;border-radius:50%;background:var(--red);color:#fff;font-weight:800;font-size:20px;display:grid;place-items:center}
+  .ftitle{font-weight:700;font-size:18px;line-height:1.3}
+  .fsub{font-size:14px;color:var(--gray);margin-top:3px}
+  .toggle{margin-left:auto;font-size:22px;color:var(--red);transition:transform .2s}
+  .collapsed .toggle{transform:rotate(-90deg)}
+  .open-drive{flex:none;margin-left:8px;color:var(--red);font-size:20px;text-decoration:none;padding:4px 6px;border-radius:8px}
+  .open-drive:hover{background:#F3E4E5}
+
+  .files{list-style:none;position:relative;padding-left:48px}
+  .files::before{content:"";position:absolute;left:0;top:50%;width:24px;border-top:2px solid var(--line)}
+  .files li{position:relative;padding:6px 0 6px 24px}
+  .files li::before{content:"";position:absolute;left:0;top:0;bottom:0;border-left:2px solid var(--line)}
+  .files li:first-child::before{top:50%}
+  .files li:last-child::before{bottom:50%}
+  .files li:only-child::before{display:none}
+  .files li::after{content:"";position:absolute;left:0;top:50%;width:24px;border-top:2px solid var(--line)}
+  .collapsed + .files{display:none}
+
+  .file{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-left:6px solid var(--c);border-radius:12px;padding:10px 14px;text-decoration:none;color:var(--ink);width:430px;transition:.15s}
+  .file:hover{border-color:var(--c);box-shadow:0 4px 14px rgba(0,0,0,.08)}
+  .badge{flex:none;min-width:48px;text-align:center;background:var(--c);color:#fff;font-weight:800;font-size:13px;border-radius:7px;padding:5px 6px}
+  .fname{font-weight:600;font-size:16px;line-height:1.35}
+  .fdesc{font-size:14px;color:var(--gray);margin-top:2px}
+  .word{--c:var(--word)} .excel{--c:var(--excel)} .pdf{--c:var(--pdf)} .ppt{--c:var(--ppt)}
+
+  footer{text-align:center;color:var(--gray);font-size:14px;padding:10px 0 30px}
+
+  @media (max-width:900px){
+    header,.hint,.map{padding-left:16px;padding-right:16px}
+    .tree{flex-direction:column;align-items:stretch;min-width:0}
+    .root{width:auto}
+    .branches{padding-left:18px;margin-top:18px}
+    .branches::before{display:none}
+    .branch{padding-left:20px}
+    .branch:first-child::before{top:0}
+    .branch:last-child::before{bottom:auto;height:42px}
+    .branch::after{top:40px;width:20px}
+    .row{flex-direction:column;align-items:stretch}
+    .folder{width:auto}
+    .files{padding-left:22px;margin-top:8px}
+    .files::before{display:none}
+    .files li:first-child::before{top:0}
+    .files li:last-child::before{bottom:auto;height:50%}
+    .file{width:auto}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="logo"><img src="data:image/png;base64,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" alt="VDCD Group" style="height:44px"></div>
+  <div class="tag">Kho tài liệu mẫu</div>
+  <div class="legend">
+    <span><i style="background:var(--word)"></i>Word</span>
+    <span><i style="background:var(--excel)"></i>Excel</span>
+    <span><i style="background:var(--pdf)"></i>PDF</span>
+    <span><i style="background:var(--ppt)"></i>PowerPoint</span>
+  </div>
+</header>
+<p class="hint">Bấm vào thư mục để thu gọn hoặc mở rộng · bấm vào tài liệu để mở trên Google Drive</p>
+
+<main class="map"><div class="tree" id="tree"></div></main>
+<footer>© VDCD Group · Tài liệu nội bộ</footer>
+
+<script>
+const ROOT = "https://drive.google.com/drive/folders/1OuXaDXQwZ3G6bhnkQRVuCIBtc25Js1NU";
+const F = id => "https://drive.google.com/drive/folders/" + id;
+const D = id => "https://drive.google.com/file/d/" + id + "/view";
+const data = [
+  { n:1, title:"Kế hoạch, phân công công việc", sub:"Mẫu các bước triển khai 2 giai đoạn", id:"16Un5pnGSfhsMORJW-mJeOP97FIOcQxP6", files:[
+    { t:"word", name:"Bảng phân công triển khai hội thảo", desc:"10 đầu việc · Sở KH&CN – Hiệp hội DN – TT ĐMST", id:"1bIjo4utm_dSgGYj0hYNI06BcytRzngfj" },
+    { t:"excel", name:"Danh sách đại biểu đăng ký tham dự", desc:"Mẫu tổng hợp đăng ký đại biểu", id:"10zpocFGCOwB2VrIVp5RzfReGPNifnILi" } ]},
+  { n:2, title:"Nội dung chương trình (Agenda)", sub:"Khung chương trình nửa ngày", id:"1e6wIheU7OZ56lnpRsqWeJhTf9GZ7h1y2", files:[
+    { t:"pdf", name:"Mẫu giấy mời kèm chương trình", desc:"Khai mạc · 5 tham luận · ký kết · bế mạc", id:"1NolfXhdauPe3ICbcc4ladVvqz_V2JMeE" } ]},
+  { n:3, title:"Mẫu MOU, phiếu đăng ký, khảo sát", sub:"Văn kiện ký kết và khảo sát nhu cầu", id:"1M7BhZNkGQkr6hTf5gGFciZ4uHXA6eeV8", files:[
+    { t:"word", name:"MOU Doanh nghiệp – VDCD", desc:"Mẫu ký với doanh nghiệp, cá nhân", id:"1O9WyUf0EWa62TzUuDAAsNcz6VHqNxFze" },
+    { t:"word", name:"MOU Sở KH&CN – TT ĐMST (mẫu theo tỉnh)", desc:"Template điền tên tỉnh", id:"1XGxfnqKNZn1RNuCVufWCn4Tmk5_UuiFf" },
+    { t:"word", name:"MOU Sở KH&CN – VDCD", desc:"Bản ghi nhớ với Sở KH&CN", id:"1E_5XClP2WGiO0qx9IlK8NlCNUJ9gzyVg" },
+    { t:"word", name:"MOU VDCD Group – Chuyên gia cố vấn", desc:"Mẫu ký với chuyên gia", id:"14-RkZ-Eq2x4wgd_c0D_llLTeHJXmKPFi" },
+    { t:"word", name:"Thỏa thuận hợp tác Trường đại học – TT ĐMST", desc:"Bản dự thảo tham khảo", id:"1b8AAtFuvLsGAv_qLHKTH_UVkcq0dtDF1" },
+    { t:"word", name:"Phiếu khảo sát, đăng ký hội thảo", desc:"Nhu cầu công nghệ, chuyển đổi số", id:"19c7MlmFQZ80VJXXvAupFsab1NPdS3Nm7" } ]},
+  { n:4, title:"Phát biểu khai mạc, bế mạc, kịch bản MC", sub:"Mẫu cho Sở KH&CN và MC", id:"1-r6w11jFIimfM4xHkHbRMpnTWWgvaDSw", files:[
+    { t:"word", name:"Mẫu phát biểu khai mạc – Sở KH&CN", desc:"Lãnh đạo Sở · 5–7 phút", id:"1gqx8ukagFU4uvCd0lSschI43V1Ag0rfP" },
+    { t:"word", name:"Mẫu kịch bản MC hội nghị", desc:"Lời dẫn, hậu cần, ký kết theo đợt", id:"1-1PNiGAoIrp045WqWT33r9E_3aQn4-lu" },
+    { t:"word", name:"Mẫu phát biểu bế mạc – Sở KH&CN", desc:"Khép lại hội nghị", id:"1daTSvlKnqukgTvNd37GEw0pHqbw1Fjm_" } ]},
+  { n:5, title:"VDCD trình bày (Slide, Clip)", sub:"Tham luận mô hình TT ĐMST do DN làm chủ", id:"16cTSZtSjlXZ5QMQpbAUBR3XygG4pq7Nh", files:[
+    { t:"ppt", name:"Slide mẫu chung TT ĐMST các tỉnh", desc:"VDCD_TT_DMST_Mau_chung_cac_tinh.pptx", id:"1NYgUGnxVbpOtyuA_Phzz7ppv5C6Yh321" } ]}
+];
+const label = {word:"WORD", excel:"EXCEL", pdf:"PDF", ppt:"PPT"};
+const esc = s => s.replace(/&/g,"&amp;").replace(/</g,"&lt;");
+document.getElementById("tree").innerHTML = `
+  <div class="root">
+    <div class="kicker">Thư mục gốc</div>
+    <h1>Kho tài liệu mẫu sự kiện TT ĐMST</h1>
+    <p>Hội nghị phát triển hệ sinh thái khởi nghiệp sáng tạo · dùng chung cho các tỉnh</p>
+    <a href="${ROOT}" target="_blank" rel="noopener">Mở thư mục gốc ↗</a>
+  </div>
+  <ul class="branches">${data.map(b => `
+    <li class="branch"><div class="row">
+      <div class="folder" onclick="this.classList.toggle('collapsed')">
+        <div class="num">${b.n}</div>
+        <div><div class="ftitle">${esc(b.title)}</div><div class="fsub">${esc(b.sub)} · ${b.files.length} tài liệu</div></div>
+        <span class="toggle">▾</span>
+        <a class="open-drive" href="${F(b.id)}" target="_blank" rel="noopener" title="Mở thư mục" onclick="event.stopPropagation()">↗</a>
+      </div>
+      <ul class="files">${b.files.map(f => `
+        <li><a class="file ${f.t}" href="${D(f.id)}" target="_blank" rel="noopener">
+          <span class="badge">${label[f.t]}</span>
+          <span><div class="fname">${esc(f.name)}</div><div class="fdesc">${esc(f.desc)}</div></span>
+        </a></li>`).join("")}
+      </ul>
+    </div></li>`).join("")}
+  </ul>`;
+</script>
+</body>
+</html>
